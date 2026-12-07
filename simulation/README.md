@@ -24,3 +24,14 @@ The standalone host test has no external dependencies. From this directory:
 c++ -std=c++11 -Wall -Wextra -Werror -Iinclude src/pitot_airspeed_model.cpp tests/pitot_airspeed_model_test.cpp -o /tmp/pitot_airspeed_model_test
 /tmp/pitot_airspeed_model_test
 ```
+
+The hardware-independent servo core is tested from the repository root using
+the fake PWM backend. These tests run without a Teensy or physical PWM output:
+
+```sh
+c++ -std=c++11 -Wall -Wextra -Werror -Iinclude -Isimulation/include \
+	src/servo_output.cpp src/fixed_wing_servo_examples.cpp \
+	simulation/src/fake_pwm_backend.cpp tests/servo_output_test.cpp \
+	-o /tmp/servo_output_test
+/tmp/servo_output_test
+```
