@@ -1,41 +1,25 @@
-# Hummingbird FCU Quadcopter Flight Software
+# Hummingbird FCU- Fixed-Wing Flight Software
+<img width="475" height="475" alt="image" src="https://github.com/user-attachments/assets/a394ed27-2805-4c8b-bc22-f0bf848780e2" />
 
 [![Build](https://github.com/michaelwro/HummingbirdFCU/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/michaelwro/HummingbirdFCU/actions/workflows/build.yml)
 
-Flight software for the Hummingbird Flight Control Unit quadcopter flight controller. Designed to run on the Teensy 4.1. Developed with VSCode+PlatformIO.
+This project is a modified version of the original Hummingbird FCU flight software, developed by Michael Wrona.
 
-**Developed By:** Michael Wrona, *B.S. Aerospace Engineering*
+Originally designed for quadcopters, I've modified and extended parts of the software to explore its use in fixed-wing aircraft. My additions include a pitot airspeed model for calculating indicated and true airspeed, along with calibration, testing, and native build support.
 
-* Blog: [mwrona.com](https://mwrona.com/)
-* YouTube: [@MicWro Engr](https://www.youtube.com/channel/UCIeZzuXHGm7zqSFvT8xGoIQ)
+**original author:** Michael Wrona, *B.S. Aerospace Engineering*  
+**original repo:** [HummingbirdFCU](https://github.com/michaelwro/HummingbirdFCU)
 
-![HFCU logo](images/hummingbird-logo.png)
+**original author's links:**
+- Blog: [mwrona.com](https://mwrona.com/)
+- YouTube: [@MicWro Engr](https://www.youtube.com/channel/UCIeZzuXHGm7zqSFvT8xGoIQ)
 
-This project is very much a work in progress. Stop by every so often to see my progress!
+## changes
 
-## Short-Term To-Do List
+- Added a pitot airspeed model (`pitot_airspeed_model.h/.cpp`)
+- Added indicated and true airspeed calculations
+- Added sensor calibration and saturation handling
+- Added a native C++ demonstration and tests
+- Updated PlatformIO configuration and documentation
 
-* Determine timing scheme for reading GPS data
-* Check out task schedulers
-* Implement scheduled tasks to read IMU, baro, and GPS sensors
-* Finalize EKF equations
-* Develop EKF with help from SymPy's C-coder
-
-## Sensors + Devices
-
-- Microcontroller/Computer: [PJRC Teensy 4.1](https://www.pjrc.com/store/teensy41.html)
-- IMU: [Adafruit Precision NXP 9-DOF Breakout Board - FXOS8700 + FXAS21002](https://www.adafruit.com/product/3463)
-- GPS + Compass: [mRobotics GPS U-BLOX NEO-M8N DUAL COMPASS LIS3MDL+ IST8310](https://mrobotics.io/docs/mro-gps-u-blox-neo-m8n-dual-compass-lis3mdl-ist8310/)
-- Barometer + Temperature Sensor: [Adafruit BMP388 Precision Barometric Pressure and Altimeter](https://www.adafruit.com/product/3966)
-- Telemetry Radio: [XBee 3 RP-SMA Module](https://www.sparkfun.com/products/15130)
-- Radio Transmitter: [Spektrum DX6i 6-Channel](https://www.spektrumrc.com/Products/Default.aspx?ProdId=SPM6600)
-- Radio Receiver: [Spektrum DSMX Remote Receiver](https://www.spektrumrc.com/Products/Default.aspx?ProdID=SPM9645)
-
-## Libraries Used
-
-- **TinyGPS++:** Parsing NMEA strings and extracting GPS data
-- **Adafruit BMP3XX:** Reading data from BMP388 pressure + temperature sensor
-
-## Circuit Schematic
-
-![Schematic Image](images/hummingbird-sch.png)
+The original project and its components remain credited to Michael Wrona, thank you!
