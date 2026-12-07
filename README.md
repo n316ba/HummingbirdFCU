@@ -35,7 +35,7 @@ commands use `SetNormalizedPosition()` with a range of -1 to +1. Both paths
 apply direction and calibration, then clamp to the configured pulse limits.
 
 The fixed-wing examples are illustrative only. They use 1000-2000 us pulse
-limits and a 50 Hz frequency; the right aileron is reversed, and flaps use a
+limits and a 50hz frequency; the right aileron is reversed, and flaps use a
 one-sided 0-1 command range. They deliberately have no pin defaults. Supply
 pins verified for the exact aircraft and board arrangement:
 
