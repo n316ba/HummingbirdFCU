@@ -1,5 +1,5 @@
-# Hummingbird FCU- Fixed-Wing Flight Software
-<img width="475" height="475" alt="image" src="https://github.com/user-attachments/assets/a394ed27-2805-4c8b-bc22-f0bf848780e2" />
+# Hummingbird fixed wing software
+<img width="200" height="200" alt="logo" src="https://github.com/user-attachments/assets/a394ed27-2805-4c8b-bc22-f0bf848780e2" />
 
 [![Build](https://github.com/michaelwro/HummingbirdFCU/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/michaelwro/HummingbirdFCU/actions/workflows/build.yml)
 
