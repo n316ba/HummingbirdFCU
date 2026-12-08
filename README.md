@@ -5,7 +5,7 @@
 
 This project is a modified version of the original Hummingbird FCU flight software, developed by Michael Wrona.
 
-Originally designed for quadcopters, I've modified and extended parts of the software to explore its use in fixed-wing aircraft. My additions include a pitot airspeed model for calculating indicated and true airspeed, along with calibration, testing, and native build support.
+Originally designed for quadcopters, I've modified and extended parts of the software to explore its use in fixed-wing aircraft (whaatt???). My additions include a pitot airspeed model for calculating indicated and true airspeed, along with calibration, testing, and native build support.
 
 **original author:** Michael Wrona, *B.S. Aerospace Engineering*  
 **original repo:** [HummingbirdFCU](https://github.com/michaelwro/HummingbirdFCU)
@@ -101,3 +101,5 @@ Make sure to check the Teensy 4.1 pinout and timer documentation before choosing
 **Important:** Servos need their own appropriate external power supply. Connect the supply's ground to the flight controller's ground. The PWM signal only controls the servo; it does not power it.
 
 Finally, the fake PWM backend only simulates output values. It does not generate actual electrical signals. The servo outputs are also not currently enabled in the firmware's main loop.
+
+Thanks for reading I guess! <3
