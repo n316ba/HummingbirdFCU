@@ -16,12 +16,13 @@ Originally designed for quadcopters, I've modified and extended parts of the sof
 
 ## changes
 
-- Added a pitot airspeed model (`pitot_airspeed_model.h/.cpp`)
-- Added indicated and true airspeed calculations
-- Added sensor calibration and saturation handling
-- Added a native C++ demonstration and tests
-- Added hardware-independent servo output configuration and PWM backends
-- Updated PlatformIO configuration and documentation
+- added a pitot airspeed model (`pitot_airspeed_model.h/.cpp`)
+- added indicated and true airspeed calculations
+- added sensor calibration and saturation handling
+- added a native C++ demonstration and tests
+- added hardware-independent servo output configuration and PWM backends
+- updated PlatformIO configuration and documentation
+- more to come...
 
 The original project and its components remain credited to Michael Wrona, thank you!
 
@@ -35,7 +36,7 @@ There are two ways to control a servo:
 
 Both methods automatically apply the servo's direction and calibration offset, then keep the output within the configured pulse limits.
 
-The fixed-wing examples are just starting points. They use 1000-2000 us pulse limits and a 50 Hz frequency. The right aileron is reversed, and the flaps use a one-sided 0-1 range. No default pins are included, so you must provide pins that have been checked for your specific aircraft and board setup.
+The fixed-wing examples are just starting points. They use 1000-2000 us pulse limits and a 50hz frequency. The right aileron is reversed, and the flaps use a one-sided 0-1 range. No default pins are included, so you must provide pins that have been checked for your specific aircraft and board setup.
 
 ```cpp
 fixed_wing::FixedWingServoPins pins(
@@ -87,14 +88,14 @@ pio run -e teensy41
 
 The Teensy backend uses `analogWriteResolution(16)`, `analogWriteFrequency()`, and `analogWrite()` to generate PWM signals.
 
-It supports requested frequencies from 1 Hz to 1 MHz, as long as the selected pulse width fits within the PWM period. The pin must also support PWM.
+It supports requested frequencies from 1hz to 1mhz, as long as the selected pulse width fits within the PWM period. The pin must also support PWM.
 
 There are a few hardware limitations to keep in mind:
-- Pins that share a hardware timer submodule must use the same PWM frequency.
-- The backend will reject conflicting frequency settings.
-- Pins 14 and 15 are already used for status LEDs.
-- Pin 22 is used for voltage sensing.
-- Pins 24 and 25 are used by the Teensy 4.1 `Wire2` bus.
+- pins that share a hardware timer submodule must use the same PWM frequency.
+- the backend will reject conflicting frequency settings.
+- pins 14 and 15 are already used for status LEDs.
+- pin 22 is used for voltage sensing.
+- pins 24 and 25 are used by the Teensy 4.1 `Wire2` bus.
 
 Make sure to check the Teensy 4.1 pinout and timer documentation before choosing pins and frequencies. Also check for conflicts with any external hardware or other software running on the board.
 
