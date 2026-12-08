@@ -27,41 +27,41 @@ The original project and its components remain credited to Michael Wrona, thank 
 
 ## servo output
 
-The servo core is independent of Arduino and Teensy APIs. Each
-`ServoChannelConfig` specifies a name, pin, minimum/maximum/neutral pulse widths,
-minimum/maximum/center command positions, direction, calibration offset, and
-PWM frequency. `SetPosition()` accepts a configured position; normalized
-commands use `SetNormalizedPosition()` with a range of -1 to +1. Both paths
-apply direction and calibration, then clamp to the configured pulse limits.
+The servo system is designed to work independently of Arduino and Teensy-specific code. Each `ServoChannelConfig` lets you set up a servo's name, pin, pulse limits, neutral position, command range, direction, calibration offset, and PWM frequency.
 
-The fixed-wing examples are illustrative only. They use 1000-2000 us pulse
-limits and a 50hz frequency; the right aileron is reversed, and flaps use a
-one-sided 0-1 command range. They deliberately have no pin defaults. Supply
-pins verified for the exact aircraft and board arrangement:
+There are two ways to control a servo:
+- `SetPosition()` sets the servo to a specific configured position.
+- `SetNormalizedPosition()` uses a value between -1 and +1.
+
+Both methods automatically apply the servo's direction and calibration offset, then keep the output within the configured pulse limits.
+
+The fixed-wing examples are just starting points. They use 1000-2000 us pulse limits and a 50 Hz frequency. The right aileron is reversed, and the flaps use a one-sided 0-1 range. No default pins are included, so you must provide pins that have been checked for your specific aircraft and board setup.
 
 ```cpp
 fixed_wing::FixedWingServoPins pins(
-	leftAileronPin, rightAileronPin, elevatorPin, rudderPin, flapsPin);
+    leftAileronPin, rightAileronPin, elevatorPin, rudderPin, flapsPin);
+
 std::vector<fixed_wing::ServoChannelConfig> channels =
-	fixed_wing::CreateFixedWingServoExamples(pins, 50U);
+    fixed_wing::CreateFixedWingServoExamples(pins, 50U);
 
 fixed_wing::Teensy41PwmBackend pwm;
 fixed_wing::ServoOutput servos(pwm);
+
 if (!servos.Initialize(channels))
-	Serial.println(servos.LastErrorMessage());
+    Serial.println(servos.LastErrorMessage());
 
 servos.SetNormalizedPosition("left_aileron", 0.25f);
 ```
 
-Change an individual channel at runtime with `ConfigureChannel()`; it accepts
-the same complete configuration structure and re-centers the channel. The
-system is not connected to the firmware's automatic flight-control logic.
-Errors are available as `LastError()` and `LastErrorMessage()`.
+You can also change a servo's settings while the program is running using `ConfigureChannel()`. It takes a complete `ServoChannelConfig` and resets that channel to its neutral position.
+
+The servo system is currently separate from the automatic flight-control system. If something goes wrong, you can check `LastError()` or `LastErrorMessage()` for details.
 
 ## servo tests and builds
 
-Run the host-only servo tests from the repository root; no Arduino board or
-physical PWM output is used:
+You can run the servo tests directly on your computer without connecting a Teensy or any servos. These tests use a fake PWM backend to simulate the outputs.
+
+Run the following commands from the repository root:
 
 ```sh
 c++ -std=c++11 -Wall -Wextra -Werror -Iinclude -Isimulation/include \
@@ -71,26 +71,33 @@ c++ -std=c++11 -Wall -Wextra -Werror -Iinclude -Isimulation/include \
 /tmp/servo_output_test
 ```
 
-Build the native pitot demonstration and fake backend with
-`pio run -d simulation -e native`. Build the Teensy 4.1 firmware with
-`pio run -e teensy41`.
+To build the native pitot demonstration with the fake backend:
+
+```sh
+pio run -d simulation -e native
+```
+
+To build the Teensy 4.1 firmware:
+
+```sh
+pio run -e teensy41
+```
 
 ## Teensy 4.1 hardware requirements
 
-The Teensy backend uses `analogWriteResolution(16)`,
-`analogWriteFrequency(pin, frequencyHz)`, and `analogWrite()` duty values to
-produce pulse-width PWM. It accepts requested frequencies from 1 Hz to 1 MHz
-and rejects pulse widths that do not fit within the selected period. Actual
-output requires a PWM-capable Teensy pin; non-PWM pins are rejected. Channels
-sharing a hardware timer submodule must use the same frequency, and conflicting
-requests are rejected. Verify each pin/frequency combination against the
-Teensy 4.1 pinout and timer documentation.
+The Teensy backend uses `analogWriteResolution(16)`, `analogWriteFrequency()`, and `analogWrite()` to generate PWM signals.
 
-The backend rejects pins already assigned in this firmware: 14 and 15 for the
-status LEDs, 22 for voltage sensing, and 24/25 for the Teensy 4.1 `Wire2` bus.
-The examples cannot determine conflicts with external shields, wiring, or other
-software; check those before initializing channels. Power servos from an
-appropriate external supply and connect its ground to the FCU ground. The PWM
-signal does not provide servo power. Native fake-backend pulse values are
-simulated data, not electrical PWM, and the servo outputs are not enabled by
-the firmware main loop.
+It supports requested frequencies from 1 Hz to 1 MHz, as long as the selected pulse width fits within the PWM period. The pin must also support PWM.
+
+There are a few hardware limitations to keep in mind:
+- Pins that share a hardware timer submodule must use the same PWM frequency.
+- The backend will reject conflicting frequency settings.
+- Pins 14 and 15 are already used for status LEDs.
+- Pin 22 is used for voltage sensing.
+- Pins 24 and 25 are used by the Teensy 4.1 `Wire2` bus.
+
+Make sure to check the Teensy 4.1 pinout and timer documentation before choosing pins and frequencies. Also check for conflicts with any external hardware or other software running on the board.
+
+**Important:** Servos need their own appropriate external power supply. Connect the supply's ground to the flight controller's ground. The PWM signal only controls the servo; it does not power it.
+
+Finally, the fake PWM backend only simulates output values. It does not generate actual electrical signals. The servo outputs are also not currently enabled in the firmware's main loop.
