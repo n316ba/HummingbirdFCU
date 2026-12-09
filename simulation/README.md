@@ -1,15 +1,15 @@
-# Fixed-Wing Simulation Sensor Prototype
+# fixed-wing simulation sensor prototype
 
 This isolated Native PlatformIO project contains a pure-C++ pitot airspeed
 sensor model. It converts air-relative speed and local air density into a
-differential-pressure reading, then derives indicated and true airspeed.
+differential-pressure reading, then uses that to derive the indicated and true airspeed.
 
 The pressure range, gain, and zero offset are configurable. Choose the pressure
 range from the exact MS4525DO ordering code before matching a physical sensor.
-This model currently includes range saturation and calibration offset/gain; it
-does not yet model noise, filtering, sample delay, or I2C packet behavior.
+This model includes range saturation and calibration offset/gain right now; it
+does not yet model noise, filtering, etc etc.
 
-The project has no Arduino, servo, motor, or physical PWM dependencies. Its
+The project has no arduino, servo, motor, or physical PWM dependencies. Its
 outputs are data values only.
 
 Build the Native PlatformIO demo from the repository root with:
@@ -26,7 +26,7 @@ c++ -std=c++11 -Wall -Wextra -Werror -Iinclude src/pitot_airspeed_model.cpp test
 ```
 
 The hardware-independent servo core is tested from the repository root using
-the fake PWM backend. These tests run without a Teensy or physical PWM output:
+the fake PWM backend. These tests run without a teensy or physical PWM output:
 
 ```sh
 c++ -std=c++11 -Wall -Wextra -Werror -Iinclude -Isimulation/include \
